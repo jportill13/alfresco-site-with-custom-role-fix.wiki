@@ -7,7 +7,7 @@ These web scripts creates/moves the groups in the correct share zone.
 
 #WEB SCRIPTS DESCRIPTION
 
-There are two main web scripts in this project:
+The project was written with the Alfresco SDK 2.1.1 using the all-in-one archetype. There are two main web scripts in this project:
 
 **_sitefix_** - This web script fixes repositories which have recently introduced a new share role and no attempt to fix existing sites has been done
 
@@ -120,7 +120,7 @@ To turn on debug logging add the following to your log4j.properties file
 To replicate the issue described in the JIRA and in the WIKI (https://wiki.alfresco.com/wiki/Custom_Permissions_in_Share#How_to_fix_broken_existing_sites) a sample custom share role is 
 included for testing purposes. To test execute the following steps:
 
-+ Run the project as it is without changes
++ Run the project as it is without changes (usually use run.sh)
 + Login to share as the admin user
 + Create a site (or multiple sites)
 + Create test users
