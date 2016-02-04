@@ -16,7 +16,7 @@ b) rolefix - This web script fixes repositories where there has been an attempt 
 
 The files for this web script are as follow:
 
-* Web script java controller
+* _**Web script java controller**_
  
 `repo-amp/src/main/java/org/alfresco/support/repo/web/scripts/sitefix/FixSitesWithoutCustomShareRoleWebScriptGet.java`
 
@@ -27,7 +27,7 @@ The files for this web script are as follow:
 `repo-amp/src/main/java/org/alfresco/support/repo/web/scripts/sitefix/FixSiteRolesInWrongZoneWebScriptPut.java`
 
 
-* web script files, descriptor and presentation
+* _**Web script files, descriptor and presentation**_
 
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/sitefix.get.desc.xml`
 
@@ -50,7 +50,7 @@ The files for this web script are as follow:
 
 
 
-* Web script context file
+* _**Web script context file**_
 
 `repo-amp/src/main/amp/config/alfresco/module/repo-amp/context/webscript-context.xml`
 
@@ -119,12 +119,12 @@ To turn on debug logging add the following to your log4j.properties file
 To replicate the issue described in the JIRA and in the WIKI (https://wiki.alfresco.com/wiki/Custom_Permissions_in_Share#How_to_fix_broken_existing_sites) a sample custom share role is 
 included for testing purposes. To test execute the following steps:
 
-1) run the project as it is without changes
-2) Login to share as the admin user
-3) Create a site (or multiple sites)
-4) Create test users
-5) Shut down alfresco
-6) Uncomment the bean that loads the custom role in the file
++ Run the project as it is without changes
++ Login to share as the admin user
++ Create a site (or multiple sites)
++ Create test users
++ Shut down alfresco
++ Uncomment the bean that loads the custom role in the file
 
 `repo/src/main/resources/alfresco/extension/fixsitedemo-permission-context.xml`
 
@@ -136,8 +136,8 @@ This will expose the role SiteCustomManager
 				`type="cm:cmobject" />`
 		`</permissionGroup>`
 		
-7) Re-run the project
-8) Upon startup execute the custom web script to fix the existing sites by executing the following curl command:
++ Re-run the project
++ Upon startup execute the custom web script to fix the existing sites by executing the following curl command:
 
 `curl -u admin:admin -v -X PUT "http://localhost:8080/alfresco/service/support/sitefix?customRoleName=SiteCustomManager" -H "Content-Type: application/json" -d "{}"`
 
@@ -147,6 +147,6 @@ NOTE: Can also check the list of sites that need to be fixed prior fixing them b
 
 Only administrators can run both web scripts!!!
 
-9) Login to alfresco share as admin 
-10) Invite a previously created user to an existing site with the custom role
-11) Login to share as the invited user and verify the user can navigate the site without issue, look at the site dashboard, site dashlets and document library to make sure everything works as expected.
++ Login to alfresco share as admin 
++ Invite a previously created user to an existing site with the custom role
++ Login to share as the invited user and verify the user can navigate the site without issue, look at the site dashboard, site dashlets and document library to make sure everything works as expected.
