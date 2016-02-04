@@ -122,7 +122,7 @@ included for testing purposes. To test execute the following steps:
 
 + Run the project as it is without changes (usually use run.sh)
 + Login to share as the admin user
-+ Create a site (or multiple sites)
++ Create multiple sites (one of each: public, public moderate, private)
 + Create test users
 + Shut down alfresco
 + Uncomment the bean that loads the custom role in the file
