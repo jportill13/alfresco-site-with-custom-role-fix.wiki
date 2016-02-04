@@ -1,51 +1,63 @@
-INTRO
-========
+#INTRO
+
 This project contains a collection of web scripts that fixes share sites that are missing a custom share role group in them. This happens when a custom share role is introduced to a repository with existing sites
 (see https://issues.alfresco.com/jira/browse/MNT-2456 & https://wiki.alfresco.com/wiki/Custom_Permissions_in_Share#How_to_fix_broken_existing_sites).
 This project was created since the fix from the JIRA above does not work with alfresco 5 because groups are being created in the wrong zone and permissions are not being set properly in the existing sites, this affects sites that are public moderated and private.
 These web scripts creates/moves the groups in the correct share zone.
 
-WEB SCRIPTS DESCRIPTION
-========================
+#WEB SCRIPTS DESCRIPTION
 
 There are two main web scripts in this project:
 
 a) sitefix - This web script fixes repositories which have recently introduced a new share role and no attempt to fix existing sites has been done
 b) rolefix - This web script fixes repositories where there has been an attempt to fix share roles with the script "fixsiteauthorities.zip" from https://issues.alfresco.com/jira/browse/MNT-2456
 
-PROJECT FILES
----------------
+#PROJECT FILES
 
 The files for this web script are as follow:
 
-* Web script java controller 
+* Web script java controller
+ 
 `repo-amp/src/main/java/org/alfresco/support/repo/web/scripts/sitefix/FixSitesWithoutCustomShareRoleWebScriptGet.java`
+
 `repo-amp/src/main/java/org/alfresco/support/repo/web/scripts/sitefix/FixSitesWithoutCustomShareRoleWebScriptPut.java`
+
 `repo-amp/src/main/java/org/alfresco/support/repo/web/scripts/sitefix/FixSiteRolesInWrongZoneWebScriptGet.java`
+
 `repo-amp/src/main/java/org/alfresco/support/repo/web/scripts/sitefix/FixSiteRolesInWrongZoneWebScriptPut.java`
 
+
 * web script files, descriptor and presentation
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/sitefix.get.desc.xml`
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/sitefix.get.html.ftl`
 
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/sitefix.put.desc.xml`
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/sitefix.putt.json.ftl`
 
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/rolefix.get.desc.xml`
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/rolefix.get.html.ftl`
 
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/rolefix.put.desc.xml`
+
 `repo-amp/src/main/amp/config/alfresco/extension/templates/webscripts/org/alfresco/support/rolefix.put.json.ftl`
 
 
+
 * Web script context file
+
 `repo-amp/src/main/amp/config/alfresco/module/repo-amp/context/webscript-context.xml`
 
-USAGE
-=======
+#USAGE
 
-FIRST TIME FIX
----------------
+##FIRST TIME FIX
+
 The first set of web scripts are aimed for environments where it is the first time custom share roles are exposed to the system and no other attempt to fix the sites has been done, ie,
 users are not able to accept an invite/not able to view an existing site/not able to view an existing site's document library after they are assigned the new share role.
 
@@ -59,13 +71,14 @@ This url supports the http methods GET and PUT.
  - GET retrieves a list of sites that need to be fixed and the ones already fixed
  - PUT fixes the share sites that need to be fixed with the custom role provided, sample PUT calls are listed below
  
-` curl -u admin:admin -v -X PUT "http://localhost:8080/alfresco/service/support/sitefix?customRoleName=SiteCustomManager" -H "Content-Type: application/json" -d "{}"                                             `
+` curl -u admin:admin -v -X PUT "http://localhost:8080/alfresco/service/support/sitefix?customRoleName=SiteCustomManager" -H "Content-Type: application/json" -d "{}"
+                                             `
  `curl -v -X PUT "http://localhost:8080/alfresco/service/support/sitefix?customRoleName=SiteCustomManager&alf_ticket=TICKET_005d33ed8d3fb1b6a042c3870ff6db1aa8580221" -H "Content-Type: application/json" -d "{}"`
 
 NOTE: This web script can only be run as an alfresco administrator!
 
-FIX EXISTING ROLE GROUPS
--------------------------
+##FIX EXISTING ROLE GROUPS
+
 In the scenario where an administrator ran the the old web script(https://issues.alfresco.com/jira/secure/attachment/54733/fixsiteauthorities.zip) to fix broken sites as described in this JIRA
 https://issues.alfresco.com/jira/browse/MNT-2456, users will experience issues with existing sites(public moderated), such issues include:
 
@@ -91,18 +104,18 @@ This url supports the http methods GET and PUT.
  - PUT fixes the groups that need to be fixed that belong to the custom role provided, sample PUT calls are listed below
  
 `curl -u admin:admin -v -X PUT "http://localhost:8080/alfresco/service/support/rolefix?customRoleName=SiteCustomManager" -H "Content-Type: application/json" -d "{}"`
+
 `curl -v -X PUT "http://localhost:8080/alfresco/service/support/rolefix?customRoleName=SiteCustomManager&alf_ticket=TICKET_005d33ed8d3fb1b6a042c3870ff6db1aa8580221" -H "Content-Type: application/json" -d "{}"` 
 
 
-DEBUG
-======
+#DEBUG
 
 To turn on debug logging add the following to your log4j.properties file
 
 `log4j.logger.org.alfresco.support.repo.web.scripts.sitefix=debug`
 
-EXAMPLE
-========
+#EXAMPLE
+
 To replicate the issue described in the JIRA and in the WIKI (https://wiki.alfresco.com/wiki/Custom_Permissions_in_Share#How_to_fix_broken_existing_sites) a sample custom share role is 
 included for testing purposes. To test execute the following steps:
 
