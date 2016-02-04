@@ -9,12 +9,13 @@ These web scripts creates/moves the groups in the correct share zone.
 
 There are two main web scripts in this project:
 
-a) sitefix - This web script fixes repositories which have recently introduced a new share role and no attempt to fix existing sites has been done
-b) rolefix - This web script fixes repositories where there has been an attempt to fix share roles with the script "fixsiteauthorities.zip" from https://issues.alfresco.com/jira/browse/MNT-2456
+**_sitefix_** - This web script fixes repositories which have recently introduced a new share role and no attempt to fix existing sites has been done
+
+_**rolefix**_ - This web script fixes repositories where there has been an attempt to fix share roles with the script "fixsiteauthorities.zip" from https://issues.alfresco.com/jira/browse/MNT-2456
 
 #PROJECT FILES
 
-The files for this web script are as follow:
+The files for this web script are listed below:
 
 * _**Web script java controller**_
  
@@ -65,11 +66,11 @@ To invoke the web script, as an administrator user, use the following url:
 
 `http://localhost:8080/alfresco/service/support/sitefix?customRoleName={CustomShareRoleName}`
 
-where {CustomShareRoleName} is the custom share role you want to fix.
+where **{CustomShareRoleName}** is the custom share role you want to fix.
 
 This url supports the http methods GET and PUT. 
- - GET retrieves a list of sites that need to be fixed and the ones already fixed
- - PUT fixes the share sites that need to be fixed with the custom role provided, sample PUT calls are listed below
+ - **GET** retrieves a list of sites that need to be fixed and the ones already fixed
+ - **PUT** fixes the share sites that need to be fixed with the custom role provided, sample PUT calls are listed below
  
 ` curl -u admin:admin -v -X PUT "http://localhost:8080/alfresco/service/support/sitefix?customRoleName=SiteCustomManager" -H "Content-Type: application/json" -d "{}"
                                              `
@@ -97,11 +98,11 @@ To invoke the web script, as an adminstrator user, use the following url:
 
 `http://localhost:8080/alfresco/service/support/rolefix?customRoleName={CustomShareRoleName}`
 
-where {CustomShareRoleName} is the custom share role you want to fix.
+where **{CustomShareRoleName}** is the custom share role you want to fix.
 
 This url supports the http methods GET and PUT. 
- - GET retrieves a list of groups that need to be fixed, groups already fixed and groups that need to be created
- - PUT fixes the groups that need to be fixed that belong to the custom role provided, sample PUT calls are listed below
+ - **GET** retrieves a list of groups that need to be fixed, groups already fixed and groups that need to be created
+ - **PUT** fixes the groups that need to be fixed that belong to the custom role provided, sample PUT calls are listed below
  
 `curl -u admin:admin -v -X PUT "http://localhost:8080/alfresco/service/support/rolefix?customRoleName=SiteCustomManager" -H "Content-Type: application/json" -d "{}"`
 
